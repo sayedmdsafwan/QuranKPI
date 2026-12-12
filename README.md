@@ -5,8 +5,8 @@
 **An offline Quran reading KPI tracker & incentive payroll calculator for Android and Web.**
 
 <p align="center">
-  <a href="https://github.com/sayedmdsafwan/QuranKPI/releases/tag/v0.0.3">
-    <img alt="Latest Release" src="https://img.shields.io/badge/release-v0.0.3-15493C?style=flat-square&logo=github">
+  <a href="https://github.com/sayedmdsafwan/QuranKPI/releases/latest">
+    <img alt="Latest Release" src="https://img.shields.io/github/v/release/sayedmdsafwan/QuranKPI?style=flat-square&color=15493C&logo=github">
   </a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white">
   <img alt="min SDK" src="https://img.shields.io/badge/min%20SDK-29%20(Android%2010)-15493C?style=flat-square">
@@ -21,17 +21,17 @@
 <br>
 
 <p align="center">
-  <a href="https://github.com/sayedmdsafwan/QuranKPI/releases/download/v0.0.3/QuranKPI-v0.0.3.apk">
-    <img alt="Download APK" src="https://img.shields.io/badge/⬇%20Download%20APK%20(v0.0.3)-15493C?style=for-the-badge&logo=android&logoColor=white" height="42">
+  <a href="https://github.com/sayedmdsafwan/QuranKPI/releases/latest/download/QuranKPI-release.apk">
+    <img alt="Download APK" src="https://img.shields.io/badge/⬇%20Download%20APK-15493C?style=for-the-badge&logo=android&logoColor=white" height="42">
   </a>
   &nbsp;&nbsp;
   <a href="https://sayedmdsafwan.github.io/QuranKPI/">
-    <img alt="Live Web Demo" src="https://img.shields.io/badge/🌐%20Try%20Live%20Demo-B9821A?style=for-the-badge&logo=googlechrome&logoColor=white" height="42">
+    <img alt="Open Web App (PWA)" src="https://img.shields.io/badge/🌐%20Open%20Web%20App%20(PWA)-B9821A?style=for-the-badge&logo=googlechrome&logoColor=white" height="42">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://sayedmdsafwan.github.io/QuranKPI/"><strong>🌐 Open Web Version</strong></a> • 
+  <a href="https://sayedmdsafwan.github.io/QuranKPI/"><strong>🌐 Open Web App (PWA)</strong></a> • 
   <a href="https://github.com/sayedmdsafwan/QuranKPI/releases"><strong>📦 All Releases</strong></a> • 
   <a href="https://github.com/sayedmdsafwan/QuranKPI/issues"><strong>🐛 Report an Issue</strong></a>
 </p>
@@ -144,18 +144,18 @@ Quran KPI
 
 ## 📲 Installation
 
-### Option 1: Android Device (APK)
-1. Download the pre-built APK:  
-   👉 **[Download QuranKPI-v0.0.3.apk](https://github.com/sayedmdsafwan/QuranKPI/releases/download/v0.0.3/QuranKPI-v0.0.3.apk)**
+### Option 1: Android Device (Signed Release APK)
+1. Download the pre-built signed release APK:  
+   👉 **[Download QuranKPI-release.apk](https://github.com/sayedmdsafwan/QuranKPI/releases/latest/download/QuranKPI-release.apk)**
 2. Open the downloaded file on your Android phone.
 3. If prompted by Android, grant permission to **Install unknown apps** for your browser or file manager.
 4. Tap **Install** and launch **Quran KPI**.
 
-> *Note: Because this is a lightweight direct APK build, Google Play Protect may display a generic verification prompt. The app has zero internet permissions and its complete source code is open in this repository.*
+> *Note: This is a signed release build using the unified SafwanApps release certificate. The app has zero internet permissions and its complete source code is open in this repository.*
 
-### Option 2: Live Web Version
-Prefer not to install anything? Open the full app instantly in any mobile or desktop web browser:  
-👉 **[Launch Quran KPI Live Web App](https://sayedmdsafwan.github.io/QuranKPI/)**
+### Option 2: Installable Web App (PWA)
+Prefer not to install an APK? Open the full offline-capable PWA directly in any mobile or desktop browser and tap **Install App** at the bottom to add it to your home screen:  
+👉 **[Launch Quran KPI Web App (PWA)](https://sayedmdsafwan.github.io/QuranKPI/)**
 
 ---
 
