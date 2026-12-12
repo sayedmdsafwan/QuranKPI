@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qurankpi-pwa-v1.0.0';
+const CACHE_NAME = 'qurankpi-pwa-v1.0.1';
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener('install', (event) => {
