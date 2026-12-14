@@ -61,6 +61,11 @@ header{position:sticky;top:-52px;z-index:5;background:linear-gradient(160deg,var
 .dc input:focus,.f input:focus{outline:0;border-color:var(--ac);background:#fff;box-shadow:0 0 0 3px rgba(185,130,26,.18)}
 .dc.off{background:var(--off);color:var(--mu)}.dc i{display:block;height:42px;line-height:42px;font-style:normal;font-size:11px}
 .ws{margin-top:10px;font-size:13px;color:var(--mu);line-height:1.55}.ws b{color:var(--tx)}
+.wp{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:9px 12px;border-radius:12px;background:var(--off);transition:background .3s}
+.card.pass .wp{background:#eaf6ef}.card.ov .wp{background:#fcf4e0}.card.fail .wp{background:#fdf1f0}
+.wp .wb{font-size:12.5px;color:var(--mu);line-height:1.45}.wp .wb b{color:var(--tx)}
+.wp .wt{text-align:right;flex-shrink:0}.wp .wt small{display:block;font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:var(--mu);line-height:1.1}.wp .wt b{display:block;font-size:16px;font-weight:700;color:var(--tx);line-height:1.25}
+.card.pass .wp .wt b{color:var(--ok)}.card.ov .wp .wt b{color:var(--warn)}.card.fail .wp .wt b{color:var(--bad)}
 .ov2{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--ln);font-size:14px}.ov2 input{width:20px;height:20px;accent-color:var(--ok)}
 .f{display:flex;align-items:center;gap:10px;margin:8px 0}.f label{flex:1}.f input{width:110px;height:42px;border:1.5px solid transparent;border-radius:10px;background:var(--in);color:var(--tx);text-align:center;font-weight:600;font-size:16px;transition:border-color .2s,background .2s,box-shadow .2s}
 .btn{display:block;width:100%;height:48px;margin-top:10px;border:1px solid var(--ln);border-radius:14px;background:var(--card);color:var(--tx);font-weight:600;font-size:15px;transition:transform .15s,opacity .15s,background .2s}
@@ -78,7 +83,7 @@ nav.bt button.on{color:var(--hd)}nav.bt button.on .ic{background:#dcece4}
 #md>div{background:var(--card);color:var(--tx);border-radius:20px;padding:20px;width:100%;max-width:340px;box-shadow:0 20px 50px rgba(0,0,0,.25)}#md.on>div{animation:pop .28s var(--ease) both}#md p{margin:0 0 16px;line-height:1.5}#md .r{display:flex;gap:8px}#md button{flex:1;height:46px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-weight:600;font-size:15px;transition:transform .15s,opacity .15s}#md button.y{background:var(--bad);color:#fff;border:0}
 .st{background:var(--card);border-radius:20px;margin:12px;overflow:hidden;box-shadow:var(--sh)}.sh{background:linear-gradient(160deg,var(--hd),var(--hd2));color:#fff;padding:18px 16px}.sh b{display:block;font-size:18px}.sh span{opacity:.8;font-size:13px}.sh em{display:block;font-style:normal;margin-top:8px;font-weight:600;color:#f6d58a}
 .sp{padding:18px 14px;text-align:center;border-bottom:1px solid var(--ln)}.sp small{display:block;color:var(--mu);font-size:12px;letter-spacing:.4px;text-transform:uppercase}.sp b{display:block;font-size:34px;color:var(--ok);margin:2px 0}.sp span{font-size:12px;color:var(--mu)}
-.sr{display:grid;grid-template-columns:.9fr 1.5fr 1.1fr;gap:6px;padding:12px 16px;border-bottom:1px solid var(--ln);font-size:13px}.sr.hd{color:var(--mu);font-size:11px;letter-spacing:.4px;text-transform:uppercase;padding:8px 16px;background:var(--off)}.sr span{min-width:0}.sr span:last-child{text-align:right}.sr small{display:block;color:var(--mu);font-size:11px}.sr small.pass{color:var(--ok);font-weight:700}.sr small.fail{color:var(--bad);font-weight:700}.sr small.ov{color:var(--warn);font-weight:700}
+.sr{display:grid;grid-template-columns:.8fr 1.35fr 1.35fr;gap:6px;padding:12px 16px;border-bottom:1px solid var(--ln);font-size:13px}.sr.hd{color:var(--mu);font-size:11px;letter-spacing:.4px;text-transform:uppercase;padding:8px 16px;background:var(--off)}.sr span{min-width:0}.sr span:last-child{text-align:right}.sr small{display:block;color:var(--mu);font-size:11px}.sr small.pass{color:var(--ok);font-weight:700}.sr small.fail{color:var(--bad);font-weight:700}.sr small.ov{color:var(--warn);font-weight:700}
 .sl{display:flex;justify-content:space-between;padding:6px 16px}.sl.t{border-top:2px solid var(--tx);margin-top:8px;padding-top:12px;font-size:17px;font-weight:700}.sl.t b{color:var(--ok)}.sf{padding:10px 16px 16px;color:var(--mu);font-size:12px;line-height:1.5}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:#14261f;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--ease);max-width:90%;text-align:center;z-index:30}#toast.on{opacity:1;transform:translate(-50%,0)}
 #sb{display:contents}
@@ -173,7 +178,7 @@ const wt=W.reduce((a,w)=>a+w.wd,0)||1,daily=M.sal/wt,bpd=M.bon/wt,T={sal:0,ded:0
 W.forEach((w,i)=>{if(!w.wd)return;w.need=Math.ceil(R.days*w.wd/R.full);w.pn=R.paras*w.wd/R.full;w.bt=R.bonus*w.wd/R.full;
 const ok=w.read>=w.need&&r2(w.paras)>=r2(w.pn),closed=w.ent>=w.wd||(w.ent>0&&new Date(y,m,w.l)<today),ov=!!M.ov[i];
 if(ok){w.st='PASS';w.cls='pass'}else if(ov){w.st='PAID (OVERRIDE)';w.cls='ov'}else if(closed){w.st='FAIL';w.cls='fail'}else{w.st=w.ent?'IN PROGRESS':'PENDING';w.cls='open'}
-const v=daily*w.wd;w.sal=ok||ov?v:0;w.ded=w.cls=='fail'?v:0;w.bon=ok&&r2(w.paras)>=r2(w.bt)?bpd*w.wd:0;w.pend=w.cls=='open'?v:0;
+const v=daily*w.wd;w.sal=ok||ov?v:0;w.ded=w.cls=='fail'?v:0;w.bon=ok&&r2(w.paras)>=r2(w.bt)?bpd*w.wd:0;w.tot=w.sal+w.bon;w.pend=w.cls=='open'?v:0;
 T.sal+=w.sal;T.ded+=w.ded;T.bon+=w.bon;T.pend+=w.pend;T.paras+=w.paras;T.read+=w.read;T.tg+=w.bt;T[w.cls]++});
 return{n,off,W,wt,daily,bpd,T,M}}
 /* ===== Rendering: render() rebuilds week cards, update() only refreshes numbers (keeps keyboard focus) ===== */
@@ -183,12 +188,13 @@ for(let p=0;p<7;p++){const day=i*7+p-c.off+1,ok=day>=1&&day<=c.n;
 if(!ok)g+=`<div class="dc off"><small>${DN[p]}</small><b>&nbsp;</b><i></i></div>`;
 else if(p==6)g+=`<div class="dc off"><small>Fri</small><b>${day}</b><i>Off</i></div>`;
 else g+=`<div class="dc"><small>${DN[p]}</small><b>${day}</b><input type="number" inputmode="decimal" min="0" max="${db.rules.max}" step="0.5" data-d="${day}" placeholder="–" value="${M.p[day]??''}" aria-label="Paras on day ${day}"></div>`}
-d.id='w'+i;d.innerHTML=`<div class="wh"><b>Week ${w.no||''}</b><span class="dt"></span><span class="bd"></span></div><div class="grid">${g}</div><div class="ws"></div><label class="ov2"><input type="checkbox" data-w="${i}" ${M.ov[i]?'checked':''}>Pay anyway (owner override)<button type="button" class="wr" data-r="${i}">Reset week</button></label>`;box.appendChild(d)});
+d.id='w'+i;d.innerHTML=`<div class="wh"><b>Week ${w.no||''}</b><span class="dt"></span><span class="bd"></span></div><div class="grid">${g}</div><div class="ws"></div><div class="wp"></div><label class="ov2"><input type="checkbox" data-w="${i}" ${M.ov[i]?'checked':''}>Pay anyway (owner override)<button type="button" class="wr" data-r="${i}">Reset week</button></label>`;box.appendChild(d)});
 $('#nm').value=db.name||'';$('#sal').value=M.sal;$('#bon').value=M.bon;const R=db.rules;$('#r1').value=R.days;$('#r2').value=R.paras;$('#r3').value=R.bonus;$('#r4').value=R.max;update()}
 function update(){const c=calc(),{T,M}=c;
 c.W.forEach((w,i)=>{const d=$('#w'+i);if(!d)return;d.hidden=!w.wd;if(!w.wd)return;d.className='card '+w.cls;
 d.querySelector('.dt').textContent=w.f+(w.l>w.f?'–'+w.l:'')+' '+MN[cur.m].slice(0,3);const b=d.querySelector('.bd');b.textContent=w.st;b.className='bd '+w.cls;
-d.querySelector('.ws').innerHTML=`Days read <b>${w.read}/${w.need}</b>, paras <b>${r2(w.paras)}/${r2(w.pn)}</b>, bonus at <b>${r2(w.bt)}</b><br>Salary <b>Tk ${fm(w.sal)}</b>, bonus <b>Tk ${fm(w.bon)}</b>`});
+d.querySelector('.ws').innerHTML=`Days read <b>${w.read}/${w.need}</b>, paras <b>${r2(w.paras)}/${r2(w.pn)}</b>, bonus at <b>${r2(w.bt)}</b>`;
+d.querySelector('.wp').innerHTML=`<div class="wb">Salary <b>Tk ${fm(w.sal)}</b><br>Bonus <b>Tk ${fm(w.bon)}</b></div><div class="wt"><small>Week total</small><b>Tk ${fm(w.tot)}</b></div>`});
 const fin=T.sal+T.bon;{const f=$('#fp'),v='Tk '+fm(fin);if(f.textContent!==v){f.textContent=v;f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop')}}$('#mx').textContent='Max Tk '+fm(M.sal+M.bon);
 $('#sum').innerHTML=sumHTML()}
 $('#weeks').addEventListener('click',e=>{const i=e.target.dataset.r;if(i===undefined)return;const c=calc(),w=c.W[+i];
@@ -198,12 +204,12 @@ if(t.dataset.d){const v=t.value.trim();if(v==='')delete M.p[t.dataset.d];else{le
 else if(t.dataset.w!==undefined){if(t.checked)M.ov[t.dataset.w]=1;else delete M.ov[t.dataset.w]}
 save();update()});
 const esc=t=>String(t).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
-function stmt(){const c=calc();return{c,T:c.T,M:c.M,title:MN[cur.m]+' '+cur.y,name:db.name||'',fin:c.T.sal+c.T.bon,rows:c.W.map((w,i)=>w.wd?{wk:'Week '+w.no,dt:w.f+(w.l>w.f?'–'+w.l:'')+' '+MN[cur.m].slice(0,3),pr:w.read+'/'+w.need+' days, '+r2(w.paras)+'/'+r2(w.pn)+' paras',st:w.st,cls:w.cls,sal:w.sal,bon:w.bon}:0).filter(Boolean)}}
+function stmt(){const c=calc();return{c,T:c.T,M:c.M,title:MN[cur.m]+' '+cur.y,name:db.name||'',fin:c.T.sal+c.T.bon,rows:c.W.map((w,i)=>w.wd?{wk:'Week '+w.no,dt:w.f+(w.l>w.f?'–'+w.l:'')+' '+MN[cur.m].slice(0,3),pr:w.read+'/'+w.need+' days, '+r2(w.paras)+'/'+r2(w.pn)+' paras',st:w.st,cls:w.cls,sal:w.sal,bon:w.bon,tot:w.tot}:0).filter(Boolean)}}
 function sumHTML(){const s=stmt(),T=s.T,c=s.c,L=(a,b)=>`<div class="sl"><span>${a}</span><b>Tk ${fm(b)}</b></div>`;
 return `<div class="st"><div class="sh"><b>Quran Reading KPI</b><span>${s.title} statement</span>${s.name?`<em>${esc(s.name)}</em>`:''}</div>
 <div class="sp"><small>Final payable</small><b>Tk ${fm(s.fin)}</b><span>Salary Tk ${fm(T.sal)} plus bonus Tk ${fm(T.bon)}, maximum Tk ${fm(s.M.sal+s.M.bon)}</span></div>
 <div class="sr hd"><span>Week</span><span>Progress</span><span>Pay</span></div>
-${s.rows.map(r=>`<div class="sr"><span><b>${r.wk}</b><small>${r.dt}</small></span><span>${r.pr}<small class="${r.cls}">${r.st}</small></span><span><b>Tk ${fm(r.sal)}</b><small>+ Tk ${fm(r.bon)} bonus</small></span></div>`).join('')}
+${s.rows.map(r=>`<div class="sr"><span><b>${r.wk}</b><small>${r.dt}</small></span><span>${r.pr}<small class="${r.cls}">${r.st}</small></span><span><b>Tk ${fm(r.tot)}</b><small>Sal ${fm(r.sal)} + Bon ${fm(r.bon)}</small></span></div>`).join('')}
 <div style="height:8px"></div>${L('Salary earned',T.sal)}${L('Bonus earned',T.bon)}${L('Deducted (failed weeks)',T.ded)}${L('Pending (open weeks)',T.pend)}
 <div class="sl t"><span>Final payable</span><b>Tk ${fm(s.fin)}</b></div>
 <div class="sf">Attended ${T.read} of ${c.wt} working days, ${r2(T.paras)} paras read. Weeks passed ${T.pass}, failed ${T.fail}, paid by override ${T.ov}, open ${T.open}.</div></div>`}
@@ -215,7 +221,7 @@ let y=hd+44;t('Final payable',W/2,y,'400 14px','#5f7168','center');y+=44;t('Tk '
 t('Salary Tk '+fm(T.sal)+' plus bonus Tk '+fm(T.bon),W/2,y,'400 13px','#5f7168','center');y+=22;
 x.fillStyle='#e3e9e5';x.fillRect(0,y,W,28);t('Week',24,y+19,'600 12px','#5f7168');t('Progress',130,y+19,'600 12px','#5f7168');t('Pay',W-24,y+19,'600 12px','#5f7168','right');y+=28;
 const col={pass:'#16794a',fail:'#b3261e',ov:'#9a6a00',open:'#5f7168'};
-rows.forEach(r=>{t(r.wk,24,y+22,'600 14px','#173028');t(r.dt,24,y+40,'400 12px','#5f7168');t(r.pr,130,y+22,'400 13px','#173028');t(r.st,130,y+40,'700 12px',col[r.cls]);t('Tk '+fm(r.sal),W-24,y+22,'600 14px','#173028','right');t('+ Tk '+fm(r.bon)+' bonus',W-24,y+40,'400 12px','#5f7168','right');x.fillStyle='#d5ded9';x.fillRect(0,y+53,W,1);y+=54});
+rows.forEach(r=>{t(r.wk,24,y+22,'600 14px','#173028');t(r.dt,24,y+40,'400 12px','#5f7168');t(r.pr,130,y+22,'400 13px','#173028');t(r.st,130,y+40,'700 12px',col[r.cls]);t('Tk '+fm(r.tot),W-24,y+22,'700 14px','#173028','right');t('Sal '+fm(r.sal)+' + Bon '+fm(r.bon),W-24,y+40,'400 11.5px','#5f7168','right');x.fillStyle='#d5ded9';x.fillRect(0,y+53,W,1);y+=54});
 y+=10;[['Salary earned',T.sal],['Bonus earned',T.bon],['Deducted (failed weeks)',T.ded],['Pending (open weeks)',T.pend]].forEach(l=>{t(l[0],24,y+14,'400 14px','#173028');t('Tk '+fm(l[1]),W-24,y+14,'600 14px','#173028','right');y+=28});
 x.fillStyle='#173028';x.fillRect(24,y+2,W-48,2);y+=30;t('Final payable',24,y,'700 18px','#173028');t('Tk '+fm(s.fin),W-24,y,'700 18px','#16794a','right');y+=30;
 t('Attended '+T.read+' of '+c.wt+' working days, '+r2(T.paras)+' paras read',24,y,'400 12px','#5f7168');y+=18;t('Weeks passed '+T.pass+', failed '+T.fail+', paid by override '+T.ov+', open '+T.open,24,y,'400 12px','#5f7168');return cv}
