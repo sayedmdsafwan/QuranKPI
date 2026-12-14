@@ -3,15 +3,15 @@ plugins {
 }
 
 android {
-    namespace 'com.safwan.qurankpi'
-    compileSdk 34
+    namespace = 'com.safwan.qurankpi'
+    compileSdk = 37
 
     defaultConfig {
-        applicationId "com.safwan.qurankpi"
-        minSdk 29
-        targetSdk 34
-        versionCode 5
-        versionName "1.0.1"
+        applicationId = "com.safwan.qurankpi"
+        minSdk = 29
+        targetSdk = 37
+        versionCode = 6
+        versionName = "1.0.2"
     }
 
     signingConfigs {
@@ -20,22 +20,30 @@ android {
             if (kpFile.exists()) {
                 def props = new Properties()
                 kpFile.withInputStream { props.load(it) }
-                storeFile new File(rootProject.projectDir.parentFile, props.getProperty("storeFile", "release.keystore"))
-                storePassword props.getProperty("storePassword")
-                keyAlias props.getProperty("keyAlias")
-                keyPassword props.getProperty("keyPassword")
+                storeFile = new File(rootProject.projectDir.parentFile, props.getProperty("storeFile", "release.keystore"))
+                storePassword = props.getProperty("storePassword")
+                keyAlias = props.getProperty("keyAlias")
+                keyPassword = props.getProperty("keyPassword")
             }
         }
     }
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release
-            minifyEnabled false
+            signingConfig = signingConfigs.release
+            minifyEnabled = false
         }
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+configurations.configureEach {
+    // Pure Java zero-dependency shell: omit auto-injected built-in kotlin-stdlib from app classpaths
+    // (leaving Gradle/Lint tooling classpaths untouched) to keep the release APK ultra-lean (~30 KB).
+    if (name.endsWith('RuntimeClasspath') || name.endsWith('CompileClasspath')) {
+        exclude group: 'org.jetbrains.kotlin'
     }
 }
