@@ -1,4 +1,16 @@
-const CACHE_NAME = 'qurankpi-pwa-v1.0.3';
+/**
+ * Quran KPI — PWA Service Worker
+ *
+ * Caching strategy:
+ * - Pre-caches the single-file SPA shell and icons on `install`, activating immediately.
+ * - Navigation requests: Network-First with offline fallback to cached `./index.html`.
+ * - Static assets: Cache-First with background cache fill on cache miss.
+ *
+ * Maintenance invariant:
+ * Always bump `CACHE_NAME` whenever any file in `docs/` changes so returning PWA
+ * users automatically pick up the latest build.
+ */
+const CACHE_NAME = 'qurankpi-pwa-v1.0.4';
 const ASSETS = [
   './',
   './index.html',

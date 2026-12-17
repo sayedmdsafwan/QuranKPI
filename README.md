@@ -186,6 +186,8 @@ $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 The compiled APK will be generated at:
 `app/build/outputs/apk/debug/app-debug.apk`
 
+> **For Developers & AI Agents:** See [`AGENTS.md`](./AGENTS.md) for the complete architecture map, `assets/Quran_KPI.html ↔ docs/index.html` PWA mirroring rules, `minSdk 29` zero-permission rationale, unified `SafwanApps` release signing workflow, and verification checklist.
+
 ---
 
 ## 🔐 Privacy & Security

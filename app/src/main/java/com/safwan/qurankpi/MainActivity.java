@@ -30,6 +30,27 @@ import android.window.OnBackInvokedDispatcher;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
+/**
+ * Single-activity Android host for Quran KPI (Java 17, minSdk 29, targetSdk 37).
+ *
+ * <p>Architecture & Invariants:
+ * <ul>
+ *   <li><b>100% Offline / 0 Permissions:</b> Loads {@code file:///android_asset/Quran_KPI.html}
+ *       (mirrored to {@code docs/index.html} for the GitHub Pages PWA). No {@code INTERNET} or
+ *       storage permissions are declared.</li>
+ *   <li><b>Why {@code minSdk 29}:</b> Scoped {@code MediaStore.Downloads} and
+ *       {@code MediaStore.Images} writes work with zero runtime storage permissions starting on
+ *       Android 10 (API 29). Do not lower {@code minSdk} below 29 without replacing MediaStore
+ *       writes with SAF pickers.</li>
+ *   <li><b>API 35–37 Edge-to-Edge ({@link Api35Impl}):</b> Draws a brand-colored status bar
+ *       scrim ({@code #15493C}) and margins the WebView by {@code systemBars | displayCutout | ime}
+ *       insets so headers and inputs stay clear on every device.</li>
+ *   <li><b>Predictive Back ({@link Api33Impl}):</b> Registers {@code OnBackInvokedCallback} on
+ *       API 33+ with {@code onKeyUp} fallback on API 29–32.</li>
+ * </ul>
+ *
+ * <p>See {@code AGENTS.md} for {@code assets/ <-> docs/} mirroring, signing, and release rules.
+ */
 public class MainActivity extends Activity {
 
     private static final int REQ_FILE = 1001;
@@ -153,6 +174,7 @@ public class MainActivity extends Activity {
         runOnUiThread(() -> Toast.makeText(MainActivity.this, m, Toast.LENGTH_LONG).show());
     }
 
+    /** Android 13+ (API 33) predictive back registration isolated to avoid class-loading issues on older APIs. */
     private static final class Api33Impl {
         static Object registerBackCallback(Activity activity, Runnable onBack) {
             OnBackInvokedCallback callback = onBack::run;
@@ -174,6 +196,10 @@ public class MainActivity extends Activity {
         }
     }
 
+    /**
+     * Android 15+ (API 35–37) enforced Edge-to-Edge container: places a brand-tinted top scrim
+     * behind the status bar and insets the WebView cleanly for system bars, cutouts, and IME.
+     */
     private static final class Api35Impl {
         static void setupEdgeToEdgeContent(Activity activity, WebView webView) {
             FrameLayout root = new FrameLayout(activity);
@@ -233,6 +259,7 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** JS bridge exposed as {@code window.Android} for zero-permission JSON backups & 2x PNG statement sharing. */
     private class Bridge {
         /** Save JSON backup to Downloads. */
         @JavascriptInterface
