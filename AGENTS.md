@@ -27,7 +27,7 @@ Quran KPI is a **100% offline, zero-permission** Quran reading KPI tracker & inc
 
 | Path | Role |
 | :--- | :--- |
-| `app/src/main/java/com/safwan/qurankpi/MainActivity.java` | Edge-to-Edge WebView host, API 33+ predictive back, zero-permission MediaStore/Share bridge (`window.Android`) |
+| `app/src/main/java/com/safwan/qurankpi/MainActivity.java` | Edge-to-Edge WebView host, native API 33+ predictive back, atomic zero-permission MediaStore/Share bridge (`window.Android`) |
 | `app/src/main/assets/Quran_KPI.html` | Authoritative single-file SPA bundled inside the Android APK |
 | `docs/index.html` | **Mirrored GitHub Pages PWA** (adds manifest, SW registration, Web Share / iOS fallback, mobile install pill) |
 | `docs/sw.js` | Offline Service Worker (Network-First navigate, Cache-First static) |

@@ -131,11 +131,11 @@ Quran KPI
 └── Android Runtime (Native Shell)
     └── app/src/main/java/.../MainActivity.java
         ├── Hardware-accelerated Edge-to-Edge WebView
-        ├── Android 13+ OnBackInvokedDispatcher lifecycle
+        ├── Native Android 13+ Predictive Back-to-Home
         ├── WebChromeClient SAF onShowFileChooser (JSON restore)
         └── Native JavaScriptInterface Bridge:
-            ├── Android.saveFile()   -> MediaStore.Downloads
-            └── Android.shareImage()  -> MediaStore.Images + Intent.ACTION_SEND
+            ├── Android.saveFile()   -> Atomic MediaStore.Downloads (IS_PENDING)
+            └── Android.shareImage()  -> Atomic MediaStore.Images + ClipData Intent.ACTION_SEND
 ```
 
 - **Android App**: Fast, smooth native container under **31 KB**, targeting Android 17 (API 37) with minimum SDK 29.
@@ -196,6 +196,15 @@ The compiled APK will be generated at:
 - **Zero Third-Party SDKs**: No Google Analytics, no Firebase, no Facebook SDK, no crash reporters.
 - **Scoped Storage**: Statement images are written safely via `MediaStore` directly to `Pictures/QuranKPI`, and backups are stored in your device's `Download` folder.
 - **No Remote Server**: Your data never leaves your device unless you manually share a generated statement or export a backup file.
+
+---
+
+## 🆕 Release Highlights (v1.0.3)
+
+- **Android Native Polish**: Eliminated cold-start black flash (`#F3F6F4` window background), enabled true native Android 14–17 Predictive Back-to-Home animation, made MediaStore backup/image writes atomic via `IS_PENDING` with orphan cleanup and `ClipData` URI grants, and hardened WebView teardown.
+- **Data Integrity & Live Input**: Added strict `sanitizeDb()` schema validation & XSS protection on both boot and JSON restore (with 2 MB file cap), live debounced para entry updates without cursor jumps, local-timezone backup timestamps, and read-only month browsing (`peekMo`) to prevent phantom empty months.
+- **UI & Rendering Performance**: Switched to single-pass `calc()`, cached per-week DOM refs with in-place patching, lazy Summary rendering, `DocumentFragment` batching, zero-reflow `requestAnimationFrame` badge animations, hoisted `Intl.NumberFormat`, canvas text `maxWidth` clamping, and midnight calendar rollover refresh.
+- **PWA Hardening**: Fixed iOS standalone sticky-header notch overlap with a safe-area top mask, upgraded the Service Worker (`qurankpi-pwa-v1.0.5`) with same-origin guards and `waitUntil` caching, and updated the Web App Manifest with explicit `id` and split `any`/`maskable` icon entries.
 
 ---
 

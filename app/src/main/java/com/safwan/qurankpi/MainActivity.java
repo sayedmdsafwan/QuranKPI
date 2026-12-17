@@ -1,6 +1,7 @@
 package com.safwan.qurankpi;
 
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
@@ -24,8 +25,6 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.Toast;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
 
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
@@ -45,8 +44,9 @@ import java.nio.charset.StandardCharsets;
  *   <li><b>API 35–37 Edge-to-Edge ({@link Api35Impl}):</b> Draws a brand-colored status bar
  *       scrim ({@code #15493C}) and margins the WebView by {@code systemBars | displayCutout | ime}
  *       insets so headers and inputs stay clear on every device.</li>
- *   <li><b>Predictive Back ({@link Api33Impl}):</b> Registers {@code OnBackInvokedCallback} on
- *       API 33+ with {@code onKeyUp} fallback on API 29–32.</li>
+ *   <li><b>Predictive Back:</b> Relies on native system Predictive Back-to-Home
+ *       ({@code enableOnBackInvokedCallback="true"}) on API 33+ since this single-page SPA has no
+ *       navigation history stack, with {@code onKeyUp} fallback on API 29–32.</li>
  * </ul>
  *
  * <p>See {@code AGENTS.md} for {@code assets/ <-> docs/} mirroring, signing, and release rules.
@@ -59,7 +59,6 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
-    private Object backInvokedCallback;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -101,13 +100,6 @@ public class MainActivity extends Activity {
         });
         web.addJavascriptInterface(new Bridge(), "Android");
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            backInvokedCallback = Api33Impl.registerBackCallback(this, () -> {
-                if (web != null && web.canGoBack()) web.goBack();
-                else finish();
-            });
-        }
-
         if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
             web.loadUrl("file:///android_asset/Quran_KPI.html");
         }
@@ -133,11 +125,13 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && backInvokedCallback != null) {
-            Api33Impl.unregisterBackCallback(this, backInvokedCallback);
-            backInvokedCallback = null;
+        if (fileCallback != null) {
+            fileCallback.onReceiveValue(null);
+            fileCallback = null;
         }
         if (web != null) {
+            web.stopLoading();
+            web.removeJavascriptInterface("Android");
             if (web.getParent() instanceof ViewGroup) {
                 ((ViewGroup) web.getParent()).removeView(web);
             }
@@ -171,29 +165,11 @@ public class MainActivity extends Activity {
     }
 
     private void toast(final String m) {
-        runOnUiThread(() -> Toast.makeText(MainActivity.this, m, Toast.LENGTH_LONG).show());
-    }
-
-    /** Android 13+ (API 33) predictive back registration isolated to avoid class-loading issues on older APIs. */
-    private static final class Api33Impl {
-        static Object registerBackCallback(Activity activity, Runnable onBack) {
-            OnBackInvokedCallback callback = onBack::run;
-            try {
-                activity.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                        OnBackInvokedDispatcher.PRIORITY_DEFAULT, callback);
-                return callback;
-            } catch (Throwable ignored) {
-                return null;
+        runOnUiThread(() -> {
+            if (!isDestroyed()) {
+                Toast.makeText(MainActivity.this, m, Toast.LENGTH_LONG).show();
             }
-        }
-
-        static void unregisterBackCallback(Activity activity, Object callback) {
-            try {
-                activity.getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(
-                        (OnBackInvokedCallback) callback);
-            } catch (Throwable ignored) {
-            }
-        }
+        });
     }
 
     /**
@@ -264,20 +240,35 @@ public class MainActivity extends Activity {
         /** Save JSON backup to Downloads. */
         @JavascriptInterface
         public void saveFile(String name, String text) {
+            if (name == null || name.trim().isEmpty() || text == null || text.isEmpty()) {
+                toast("Save failed: empty data");
+                return;
+            }
+            ContentResolver cr = getContentResolver();
+            Uri uri = null;
             try {
                 ContentValues v = new ContentValues();
                 v.put(MediaStore.Downloads.DISPLAY_NAME, name);
                 v.put(MediaStore.Downloads.MIME_TYPE, "application/json");
                 v.put(MediaStore.Downloads.RELATIVE_PATH, "Download");
-                ContentResolver cr = getContentResolver();
-                Uri uri = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                v.put(MediaStore.MediaColumns.IS_PENDING, 1);
+                uri = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
                 if (uri == null) throw new Exception("insert failed");
                 try (OutputStream os = cr.openOutputStream(uri)) {
                     if (os == null) throw new Exception("openOutputStream failed");
                     os.write(text.getBytes(StandardCharsets.UTF_8));
                 }
+                ContentValues done = new ContentValues();
+                done.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                cr.update(uri, done, null, null);
                 toast("Saved to Downloads: " + name);
             } catch (Exception e) {
+                if (uri != null) {
+                    try {
+                        cr.delete(uri, null, null);
+                    } catch (Exception ignored) {
+                    }
+                }
                 toast("Save failed: " + e.getMessage());
             }
         }
@@ -285,27 +276,50 @@ public class MainActivity extends Activity {
         /** Share the statement PNG (WhatsApp etc.). */
         @JavascriptInterface
         public void shareImage(String name, String base64Png) {
+            if (name == null || name.trim().isEmpty() || base64Png == null || base64Png.isEmpty()) {
+                toast("Share failed: empty image");
+                return;
+            }
+            ContentResolver cr = getContentResolver();
+            Uri uri = null;
             try {
                 byte[] bytes = Base64.decode(base64Png, Base64.DEFAULT);
+                if (bytes.length == 0) throw new Exception("empty image");
                 ContentValues v = new ContentValues();
                 v.put(MediaStore.Images.Media.DISPLAY_NAME, name);
                 v.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
                 v.put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/QuranKPI");
-                ContentResolver cr = getContentResolver();
-                final Uri uri = cr.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+                v.put(MediaStore.MediaColumns.IS_PENDING, 1);
+                uri = cr.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
                 if (uri == null) throw new Exception("insert failed");
                 try (OutputStream os = cr.openOutputStream(uri)) {
                     if (os == null) throw new Exception("openOutputStream failed");
                     os.write(bytes);
                 }
+                ContentValues done = new ContentValues();
+                done.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                cr.update(uri, done, null, null);
+                final Uri shareUri = uri;
                 runOnUiThread(() -> {
-                    Intent i = new Intent(Intent.ACTION_SEND);
-                    i.setType("image/png");
-                    i.putExtra(Intent.EXTRA_STREAM, uri);
-                    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    startActivity(Intent.createChooser(i, "Share"));
+                    if (isFinishing() || isDestroyed()) return;
+                    try {
+                        Intent i = new Intent(Intent.ACTION_SEND);
+                        i.setType("image/png");
+                        i.putExtra(Intent.EXTRA_STREAM, shareUri);
+                        i.setClipData(ClipData.newRawUri("", shareUri));
+                        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        startActivity(Intent.createChooser(i, "Share"));
+                    } catch (Exception e) {
+                        toast("Share failed: " + e.getMessage());
+                    }
                 });
             } catch (Exception e) {
+                if (uri != null) {
+                    try {
+                        cr.delete(uri, null, null);
+                    } catch (Exception ignored) {
+                    }
+                }
                 toast("Share failed: " + e.getMessage());
             }
         }

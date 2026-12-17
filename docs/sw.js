@@ -10,7 +10,7 @@
  * Always bump `CACHE_NAME` whenever any file in `docs/` changes so returning PWA
  * users automatically pick up the latest build.
  */
-const CACHE_NAME = 'qurankpi-pwa-v1.0.4';
+const CACHE_NAME = 'qurankpi-pwa-v1.0.5';
 const ASSETS = [
   './',
   './index.html',
@@ -36,12 +36,19 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request).then((resp) => {
         if (resp && resp.status === 200 && resp.type === 'basic') {
-          const copy = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          const copy1 = resp.clone();
+          const copy2 = resp.clone();
+          event.waitUntil(
+            caches.open(CACHE_NAME).then((cache) =>
+              Promise.all([cache.put('./', copy1), cache.put('./index.html', copy2)])
+            )
+          );
         }
         return resp;
       }).catch(() => caches.match('./index.html'))
@@ -54,10 +61,12 @@ self.addEventListener('fetch', (event) => {
       return fetch(event.request).then((resp) => {
         if (resp && resp.status === 200 && resp.type === 'basic') {
           const copy = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          event.waitUntil(
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy))
+          );
         }
         return resp;
-      }).catch(() => caches.match('./index.html'));
+      }).catch(() => Response.error());
     })
   );
 });
