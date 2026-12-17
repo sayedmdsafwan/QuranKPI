@@ -8,9 +8,9 @@
   <a href="https://github.com/sayedmdsafwan/QuranKPI/releases/latest">
     <img alt="Latest Release" src="https://img.shields.io/github/v/release/sayedmdsafwan/QuranKPI?style=flat-square&color=15493C&logo=github">
   </a>
-  <img alt="Platform" src="https://img.shields.io/badge/platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Android%20%26%20iOS%20(PWA)-3DDC84?style=flat-square&logo=android&logoColor=white">
   <img alt="min SDK" src="https://img.shields.io/badge/min%20SDK-29%20(Android%2010)-15493C?style=flat-square">
-  <img alt="target SDK" src="https://img.shields.io/badge/target%20SDK-34-15493C?style=flat-square">
+  <img alt="target SDK" src="https://img.shields.io/badge/target%20SDK-37%20(Android%2017)-15493C?style=flat-square">
   <img alt="Zero Permissions" src="https://img.shields.io/badge/permissions-0%20(No%20Internet)-2FC48D?style=flat-square">
   <img alt="Offline" src="https://img.shields.io/badge/works-100%25%20offline-8C8371?style=flat-square">
   <a href="LICENSE">
@@ -21,18 +21,19 @@
 <br>
 
 <p align="center">
-  <a href="https://github.com/sayedmdsafwan/QuranKPI/releases/latest/download/QuranKPI-release.apk">
-    <img alt="Download APK" src="https://img.shields.io/badge/⬇%20Download%20APK-15493C?style=for-the-badge&logo=android&logoColor=white" height="42">
+  <a href="https://sayedmdsafwan.github.io/QuranKPI/">
+    <img alt="Open Web App (iPhone & Android)" src="https://img.shields.io/badge/%F0%9F%8C%90%20Open%20Web%20App%20(iPhone%20%26%20Android)-B9821A?style=for-the-badge" height="42">
   </a>
   &nbsp;&nbsp;
-  <a href="https://sayedmdsafwan.github.io/QuranKPI/">
-    <img alt="Open Web App (PWA)" src="https://img.shields.io/badge/🌐%20Open%20Web%20App%20(PWA)-B9821A?style=for-the-badge&logo=googlechrome&logoColor=white" height="42">
+  <a href="https://github.com/sayedmdsafwan/QuranKPI/releases/latest/download/QuranKPI-release.apk">
+    <img alt="Download APK" src="https://img.shields.io/badge/%E2%AC%87%20Download%20APK-15493C?style=for-the-badge&logo=android&logoColor=white" height="42">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://sayedmdsafwan.github.io/QuranKPI/"><strong>🌐 Open Web App (PWA)</strong></a> • 
-  <a href="https://github.com/sayedmdsafwan/QuranKPI/releases"><strong>📦 All Releases</strong></a> • 
+  <a href="https://sayedmdsafwan.github.io/"><strong>🏠 Safwan Apps Homepage</strong></a> •
+  <a href="https://sayedmdsafwan.github.io/QuranKPI/"><strong>🌐 Direct App Page (PWA)</strong></a> •
+  <a href="https://github.com/sayedmdsafwan/QuranKPI/releases"><strong>📦 All Releases</strong></a> •
   <a href="https://github.com/sayedmdsafwan/QuranKPI/issues"><strong>🐛 Report an Issue</strong></a>
 </p>
 
@@ -137,14 +138,21 @@ Quran KPI
             └── Android.shareImage()  -> MediaStore.Images + Intent.ACTION_SEND
 ```
 
-- **Android App**: Fast, smooth native container under **31 KB**, compiled with Android 14 (API 34) and minimum SDK 29.
+- **Android App**: Fast, smooth native container under **31 KB**, targeting Android 17 (API 37) with minimum SDK 29.
 - **Web App**: Direct drop-in static page hosted on GitHub Pages that requires no build tools, bundlers, or servers.
 
 ---
 
 ## 📲 Installation
 
-### Option 1: Android Device (Signed Release APK)
+Browse all apps on the **[Safwan Apps Homepage](https://sayedmdsafwan.github.io/)**, or open Quran KPI directly below:
+
+### Option 1: Installable Web App — iPhone & Android (Zero Warnings)
+- **Direct link:** [https://sayedmdsafwan.github.io/QuranKPI/](https://sayedmdsafwan.github.io/QuranKPI/)
+- **Android (Chrome):** Open the link and tap **Install App** for a 1-tap offline install.
+- **iPhone / iPad (Safari):** Open the link, tap **Share → Add to Home Screen** — supports offline use, 2× statement image sharing, and native iOS Share Sheet JSON backups.
+
+### Option 2: Native Android APK (Signed Release)
 1. Download the pre-built signed release APK:  
    👉 **[Download QuranKPI-release.apk](https://github.com/sayedmdsafwan/QuranKPI/releases/latest/download/QuranKPI-release.apk)**
 2. Open the downloaded file on your Android phone.
@@ -152,10 +160,6 @@ Quran KPI
 4. Tap **Install** and launch **Quran KPI**.
 
 > *Note: This is a signed release build using the unified SafwanApps release certificate. The app has zero internet permissions and its complete source code is open in this repository.*
-
-### Option 2: Installable Web App (PWA)
-Prefer not to install an APK? Open the full offline-capable PWA directly in any mobile or desktop browser and tap **Install App** at the bottom to add it to your home screen:  
-👉 **[Launch Quran KPI Web App (PWA)](https://sayedmdsafwan.github.io/QuranKPI/)**
 
 ---
 
@@ -197,4 +201,4 @@ The compiled APK will be generated at:
 
 This project is licensed under the [MIT License](LICENSE) — see the LICENSE file for details.
 
-Developed with care by **[Md. Safwan](https://github.com/sayedmdsafwan)**.
+Developed with care by **[Md. Safwan](https://github.com/sayedmdsafwan)** · **[Safwan Apps Hub](https://sayedmdsafwan.github.io/)** · [Hafezi Quran](https://github.com/sayedmdsafwan/HifzQuran) · [Salat Time](https://github.com/sayedmdsafwan/SalatTime) · [Safwan Exp](https://github.com/sayedmdsafwan/SafwanExp) · [Fuel Metrics](https://github.com/sayedmdsafwan/Fuel-Metrics)
